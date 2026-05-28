@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur honoraires CAC — Soussan & Soussan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#005b7e;--pd:#004d6a;--pD:#003d54;--pp:#f8fbfd;--pl:#ddeef5;--a:#85B7EB;--m:#7a9aaa;--b:#dde8ee;--t:#003d54;--o:#f4f8fa;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--o);font-family:'Inter',sans-serif;color:var(--t);}
+.w{max-width:680px;margin:0 auto;padding-bottom:2rem;}
+/* HEADER */
+.hd{background:var(--pD);padding:1rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.lz{display:flex;align-items:center;gap:10px;}
+.lc{width:34px;height:34px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:1rem;color:var(--a);flex-shrink:0;}
+.lt1{font-family:'EB Garamond',serif;font-size:1.05rem;color:#fff;letter-spacing:.3px;}
+.lt1 span{color:var(--a);}
+.lt2{font-size:.58rem;color:rgba(255,255,255,.38);letter-spacing:2px;text-transform:uppercase;margin-top:1px;}
+.hr{font-size:.7rem;color:rgba(255,255,255,.5);text-align:right;line-height:1.7;}
+.hr strong{color:var(--a);font-weight:500;}
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--p) 0%,var(--pD) 100%);padding:2rem 1.8rem 2.6rem;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:28px;background:var(--o);clip-path:ellipse(55% 100% at 50% 100%);}
+.hey{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--a);margin-bottom:.6rem;font-weight:500;}
+.ht{font-family:'EB Garamond',serif;font-size:1.65rem;color:#fff;font-weight:400;line-height:1.2;margin-bottom:.6rem;}
+.ht em{color:var(--a);font-style:italic;}
+.hs{font-size:.8rem;color:rgba(255,255,255,.6);max-width:400px;margin:0 auto;line-height:1.7;}
+/* PROGRESS */
+.pg{background:var(--pD);padding:.75rem 1.6rem;display:flex;align-items:center;gap:.75rem;}
+.pt{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;}
+.pf{height:100%;background:var(--a);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.pl2{font-size:.65rem;color:rgba(255,255,255,.42);letter-spacing:.5px;white-space:nowrap;}
+/* DOTS */
+.dots{display:flex;justify-content:center;gap:6px;padding:.8rem 1.6rem .2rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--b);transition:all .2s;}
+.dot.done{background:var(--p);}
+.dot.active{background:var(--a);transform:scale(1.3);}
+/* STEP */
+.sa{padding:1.8rem 1.6rem 1.2rem;min-height:300px;display:flex;flex-direction:column;}
+.sb{animation:fu .3s ease both;flex:1;display:flex;flex-direction:column;}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sq{font-family:'EB Garamond',serif;font-size:1.38rem;font-weight:500;color:var(--pD);margin-bottom:.25rem;line-height:1.25;}
+.sh{font-size:.78rem;color:var(--m);margin-bottom:1.4rem;line-height:1.6;}
+/* OPTION CARDS */
+.og{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.3rem;}
+.og.c3{grid-template-columns:repeat(3,1fr);}
+.oc{border:1.5px solid var(--b);background:#fff;border-radius:6px;padding:.85rem .95rem .85rem .85rem;cursor:pointer;transition:border-color .18s,background .18s;text-align:left;width:100%;position:relative;}
+.oc:hover{border-color:var(--p);background:var(--pp);}
+.oc.sel{border:2px solid var(--p);background:var(--pp);}
+.oc.sel::after{content:'✓';position:absolute;top:.5rem;right:.6rem;width:17px;height:17px;background:var(--p);color:#fff;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding-top:1px;}
+.ol{font-family:'EB Garamond',serif;font-size:.95rem;font-weight:500;display:block;margin-bottom:.18rem;color:var(--pD);padding-right:1.3rem;}
+.od{font-size:.7rem;color:var(--m);line-height:1.4;}
+.oc.sel .ol{color:var(--p);}
+.oc.sel .od{color:var(--m);}
+/* FIELDS */
+.fw{margin-bottom:.9rem;}
+.fl{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--pD);margin-bottom:.3rem;}
+.fl .r{color:var(--p);}
+.fr{position:relative;}
+.fr input{width:100%;padding:.75rem 3rem .75rem .85rem;border:1.5px solid var(--b);background:#fff;font-family:'Inter',sans-serif;font-size:.88rem;color:var(--t);border-radius:5px;outline:none;transition:border-color .2s;}
+.fr input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(0,91,126,.08);}
+.fs{position:absolute;right:.85rem;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--m);pointer-events:none;}
+.tr{background:var(--pl);border-left:3px solid var(--p);padding:.8rem 1rem;border-radius:0 5px 5px 0;display:flex;justify-content:space-between;align-items:center;margin-top:.25rem;}
+.tl{font-size:.68rem;color:var(--m);text-transform:uppercase;letter-spacing:.8px;}
+.tv{font-family:'EB Garamond',serif;font-size:1.4rem;color:var(--pD);font-weight:500;}
+/* RECAP */
+.rt{background:#fff;border:1.5px solid var(--b);border-radius:6px;overflow:hidden;margin-bottom:1.3rem;}
+.rr{display:flex;justify-content:space-between;align-items:baseline;padding:.5rem 1rem;border-bottom:1px solid var(--b);}
+.rr:last-child{border-bottom:none;}
+.rk{font-size:.72rem;color:var(--m);text-transform:uppercase;letter-spacing:.5px;}
+.rv{font-family:'EB Garamond',serif;font-size:.9rem;font-weight:500;color:var(--pD);}
+/* GATE */
+.gi{background:var(--pl);border-left:3px solid var(--p);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin-bottom:1.3rem;display:flex;align-items:flex-start;gap:.75rem;}
+.gic{width:26px;height:26px;background:var(--p);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.gic svg{width:12px;height:12px;fill:#fff;}
+.gt{font-size:.8rem;color:var(--pD);line-height:1.6;}
+.gt strong{color:var(--p);}
+/* CONTACT */
+.cc{background:#fff;border:1.5px solid var(--b);border-radius:6px;padding:1.5rem;margin-bottom:1rem;}
+.ct{font-family:'EB Garamond',serif;font-size:1.2rem;color:var(--pD);margin-bottom:.2rem;}
+.cs{font-size:.78rem;color:var(--m);line-height:1.6;margin-bottom:1.2rem;padding-bottom:.9rem;border-bottom:1px solid var(--b);}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;}
+.ff{grid-column:1/-1;}
+.fi label{display:block;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--pD);margin-bottom:.25rem;}
+.fi label .r{color:var(--p);}
+.fi input,.fi select,.fi textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--b);background:var(--pp);font-family:'Inter',sans-serif;font-size:.82rem;color:var(--t);border-radius:4px;outline:none;transition:border-color .2s;}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(0,91,126,.07);}
+.fi textarea{resize:vertical;min-height:70px;}
+.con{display:flex;gap:.55rem;align-items:flex-start;margin:1rem 0 1.3rem;padding-top:.8rem;border-top:1px solid var(--b);}
+.con input{margin-top:3px;flex-shrink:0;accent-color:var(--p);}
+.con span{font-size:.72rem;color:var(--m);line-height:1.6;}
+/* BUTTONS */
+.br{display:flex;justify-content:flex-end;gap:.6rem;margin-top:auto;padding-top:1.3rem;}
+.bb{background:transparent;border:1.5px solid var(--b);color:var(--m);font-family:'Inter',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:.65rem 1.2rem;border-radius:4px;cursor:pointer;transition:all .18s;}
+.bb:hover{border-color:var(--p);color:var(--p);}
+.bn{background:var(--p);border:none;color:#fff;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:.65rem 1.6rem;border-radius:4px;cursor:pointer;transition:all .18s;}
+.bn:hover{background:var(--pd);transform:translateY(-1px);}
+.bn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.bo{background:transparent;border:1.5px solid var(--p);color:var(--p);font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:.65rem 1.4rem;border-radius:4px;cursor:pointer;transition:all .18s;}
+.bo:hover{background:var(--pp);}
+/* SPINNER */
+.sp{text-align:center;padding:3rem 2rem;}
+.spin{width:38px;height:38px;border:3px solid var(--b);border-top-color:var(--p);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto 1rem;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.spl{font-size:.82rem;color:var(--m);}
+/* RESULT */
+.rh{background:var(--pD);border-radius:6px;padding:1.6rem;margin-bottom:1rem;position:relative;overflow:hidden;}
+.rh::before{content:'';position:absolute;top:-25px;right:-25px;width:130px;height:130px;background:radial-gradient(circle,rgba(133,183,235,.12) 0%,transparent 70%);pointer-events:none;}
+.re{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--a);margin-bottom:.45rem;}
+.rti{font-family:'EB Garamond',serif;font-size:1.25rem;color:#fff;font-weight:400;margin-bottom:1rem;}
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:1rem;}
+.rmi{background:rgba(255,255,255,.05);border:1px solid rgba(133,183,235,.2);border-radius:5px;padding:.7rem;}
+.rml{font-size:.6rem;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:1px;margin-bottom:.25rem;}
+.rmv{font-family:'EB Garamond',serif;font-size:1.05rem;color:#fff;line-height:1.2;}
+.fb{background:rgba(133,183,235,.07);border:1px solid var(--a);border-radius:5px;padding:1.2rem;text-align:center;margin-bottom:.9rem;}
+.fbl{font-size:.62rem;color:var(--a);text-transform:uppercase;letter-spacing:2px;margin-bottom:.45rem;}
+.fba{font-family:'EB Garamond',serif;font-size:1.75rem;color:#fff;}
+.fbs{color:var(--a);margin:0 .35rem;font-size:.62em;}
+.fbn{font-size:.7rem;color:rgba(255,255,255,.38);margin-top:.35rem;font-style:italic;}
+.dis{font-size:.7rem;color:rgba(255,255,255,.35);line-height:1.7;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.08);}
+.dis strong{color:var(--a);}
+.rf{background:#fff;border:1.5px solid var(--b);border-radius:6px;padding:1.1rem 1.4rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.rfl{font-size:.7rem;color:var(--m);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem;}
+.rfe{font-size:.9rem;color:var(--pD);font-weight:500;}
+.rfn{font-size:.75rem;color:var(--m);line-height:1.6;max-width:240px;}
+/* FOOTER */
+.ft{background:var(--pD);padding:1.2rem 1.6rem;text-align:center;font-size:.68rem;color:rgba(255,255,255,.32);line-height:1.8;}
+.ft .ac{color:var(--a);}
+@media(max-width:520px){
+  .og.c3{grid-template-columns:1fr 1fr;}
+  .og{grid-template-columns:1fr;}
+  .rm{grid-template-columns:1fr;}
+  .fg{grid-template-columns:1fr;}
+  .hr{display:none;}
+  .fba{font-size:1.35rem;}
+}
+</style>
+</head>
+<body>
+<div class="w">
+
+<div class="hd">
+  <div class="lz">
+    <div class="lc">S</div>
+    <div>
+      <div class="lt1">Soussan <span>&amp;</span> Soussan</div>
+      <div class="lt2">Audit · Conseil · Expertise Comptable</div>
+    </div>
+  </div>
+  <div class="hr"><div><strong>01 84 83 15 00</strong></div><div>30 rue de la Faisanderie, 75116 Paris</div></div>
+</div>
+
+<div class="hero">
+  <div class="hey">Simulateur en ligne</div>
+  <div class="ht">Estimez vos honoraires de<br><em>commissariat aux comptes</em></div>
+  <div class="hs">Répondez à quelques questions pour obtenir votre estimation personnalisée selon le barème officiel des diligences.</div>
+</div>
+
+<div class="pg">
+  <div class="pt"><div class="pf" id="pf" style="width:0%"></div></div>
+  <div class="pl2" id="plb">Étape 1 / 5</div>
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="sa" id="area"></div>
+
+<div class="ft">
+  <div><strong class="ac">Soussan &amp; Soussan</strong> — Commissariat aux comptes, expertise comptable et conseil financier</div>
+  <div style="margin-top:.2rem;">30 rue de la Faisanderie, 75116 Paris · 01 84 83 15 00 · contact@soussan-soussan.com</div>
+  <div style="margin-top:.35rem;font-size:.58rem;opacity:.45;">Simulateur à titre indicatif · © Soussan &amp; Soussan</div>
+</div>
+
+</div>
+<script>
+var WH='https://hook.eu2.make.com/d3hr7c5w4rw8fxdqrond1jd5tg24bvps';
+var BAR=[{p:305000,h:20},{p:760000,h:30},{p:1525000,h:40},{p:3050000,h:50},{p:7622000,h:70},{p:15245000,h:100},{p:45735000,h:180},{p:122000000,h:300}];
+var CO={'Société opérationnelle':1,'Association sans but lucratif':1,'Association à but lucratif':1.05,'Organisme de formation':1.1,"Holding d'investissement":.85,'Autres':1};
+var EUR=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var NUM=new Intl.NumberFormat('fr-FR');
+var S={step:0,bi:0,pe:0,pf:0,ty:'',ctx:'',ct:{}};
+var TOT=5;
+
+function tr(t){for(var i=0;i<BAR.length;i++)if(t<=BAR[i].p)return BAR[i];return BAR[BAR.length-1];}
+function tl(t){var i=BAR.indexOf(t);return EUR.format(i===0?0:BAR[i-1].p)+' → '+EUR.format(t.p);}
+function calc(){var t=S.bi+S.pe+S.pf,b=tr(t),c=CO[S.ty]||1,h=Math.round(b.h*.8*c);return{t:t,b:b,h:h,mn:h*100,mx:h*125};}
+function pl(){
+  var r=calc();
+  return{prenom:S.ct.prenom,nom:S.ct.nom,email:S.ct.email,telephone:S.ct.tel||null,fonction:S.ct.fn,societe:S.ct.so,forme_juridique:S.ct.fj||null,secteur:S.ct.sec||null,message:S.ct.msg||null,typo:S.ty,contexte:S.ctx,bilan:S.bi,produits_exploitation:S.pe,produits_financiers:S.pf,base_calcul:r.t,tranche_bareme:tl(r.b),heures_estimees:r.h,honoraires_min:r.mn,honoraires_max:r.mx,timestamp:new Date().toISOString()};
+}
+
+function nav(){
+  var pct=Math.min(S.step,TOT)/TOT*100;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('plb').textContent=S.step<TOT?'Étape '+(S.step+1)+' / '+TOT:S.step===TOT?'Vos coordonnées':'Votre estimation';
+  var d=document.getElementById('dots');d.innerHTML='';
+  for(var i=0;i<TOT;i++){var x=document.createElement('div');x.className='dot'+(i<S.step?' done':i===S.step?' active':'');d.appendChild(x);}
+}
+
+function go(){
+  nav();
+  var a=document.getElementById('area');a.innerHTML='';
+  var b=document.createElement('div');b.className='sb';
+  [p0,p1,p2,p3,p4,p5][S.step](b);
+  a.appendChild(b);
+  // redimensionne l'iframe parent si présente
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage({simHeight:document.body.scrollHeight},'*');}catch(e){}
+}
+
+function cards(list,sel){
+  return list.map(function(o){return'<button class="oc'+(sel===o.v?' sel':'')+'" data-v="'+o.v+'"><span class="ol">'+o.v+'</span><span class="od">'+o.d+'</span></button>';}).join('');
+}
+
+function bindCards(b,field,nextId){
+  b.querySelectorAll('.oc').forEach(function(c){
+    c.addEventListener('click',function(){
+      S[field]=c.dataset.v;
+      b.querySelectorAll('.oc').forEach(function(x){x.classList.remove('sel');});
+      c.classList.add('sel');
+      var n=b.querySelector('#'+nextId);if(n)n.disabled=false;
+    });
+  });
+}
+
+/* ÉTAPE 1 */
+function p0(b){
+  b.innerHTML='<div class="sq">Quelle est la structure de votre entité ?</div><div class="sh">Le type de structure détermine les coefficients de modulation appliqués au calcul du barème.</div>'
+    +'<div class="og c3">'+cards([{v:'Société opérationnelle',d:'Activité commerciale, industrielle ou de services'},{v:'Association sans but lucratif',d:'Gestion désintéressée, fonds dédiés, mécénat'},{v:'Association à but lucratif',d:'Activité économique soumise aux impôts commerciaux'},{v:'Organisme de formation',d:'Qualiopi, financements OPCO, BPF'},{v:"Holding d'investissement",d:'Détention de titres et participations'},{v:'Autres',d:'Fondation, SCI, structure spécifique…'}],S.ty)+'</div>'
+    +'<div class="br"><button class="bn" id="n0" '+(S.ty?'':'disabled')+'>Continuer →</button></div>';
+  bindCards(b,'ty','n0');
+  b.querySelector('#n0').addEventListener('click',function(){S.step=1;go();});
+}
+
+/* ÉTAPE 2 */
+function p1(b){
+  b.innerHTML='<div class="sq">Quel est le contexte de la mission ?</div><div class="sh">Cette information nous aide à personnaliser votre estimation.</div>'
+    +'<div class="og">'+cards([{v:'Première nomination',d:'Franchissement de seuils légaux'},{v:'Renouvellement de mandat',d:'Fin du mandat de 6 exercices'},{v:'Changement de commissaire',d:'Démission ou remplacement'},{v:'Nomination volontaire',d:'En dehors de toute obligation légale'},{v:'Co-commissariat',d:'Mission partagée avec un autre CAC'},{v:'Mission ponctuelle',d:'CAA, CAF, ALSFA…'}],S.ctx)+'</div>'
+    +'<div class="br"><button class="bb" id="b1">← Retour</button><button class="bn" id="n1" '+(S.ctx?'':'disabled')+'>Continuer →</button></div>';
+  bindCards(b,'ctx','n1');
+  b.querySelector('#b1').addEventListener('click',function(){S.step=0;go();});
+  b.querySelector('#n1').addEventListener('click',function(){S.step=2;go();});
+}
+
+/* ÉTAPE 3 */
+function p2(b){
+  b.innerHTML='<div class="sq">Les données financières de votre entité</div><div class="sh">Montants en euros HT du dernier exercice clos. Bilan et produits d\'exploitation sont obligatoires.</div>'
+    +'<div class="fw"><label class="fl">Total du bilan <span class="r">*</span></label><div class="fr"><input type="number" id="ib" min="0" step="1000" placeholder="0" value="'+(S.bi||'')+'"><span class="fs">€ HT</span></div></div>'
+    +'<div class="fw"><label class="fl">Produits d\'exploitation <span class="r">*</span></label><div class="fr"><input type="number" id="ip" min="0" step="1000" placeholder="0" value="'+(S.pe||'')+'"><span class="fs">€ HT</span></div></div>'
+    +'<div class="fw"><label class="fl">Produits financiers</label><div class="fr"><input type="number" id="if" min="0" step="1000" placeholder="0" value="'+(S.pf||'')+'"><span class="fs">€ HT</span></div></div>'
+    +'<div class="tr"><span class="tl">Base de calcul</span><span class="tv" id="lt">'+EUR.format((S.bi||0)+(S.pe||0)+(S.pf||0))+'</span></div>'
+    +'<div class="br"><button class="bb" id="b2">← Retour</button><button class="bn" id="n2" disabled>Continuer →</button></div>';
+  function upd(){S.bi=parseFloat(b.querySelector('#ib').value)||0;S.pe=parseFloat(b.querySelector('#ip').value)||0;S.pf=parseFloat(b.querySelector('#if').value)||0;b.querySelector('#lt').textContent=EUR.format(S.bi+S.pe+S.pf);b.querySelector('#n2').disabled=(S.bi+S.pe)<=0;}
+  ['ib','ip','if'].forEach(function(id){b.querySelector('#'+id).addEventListener('input',upd);});upd();
+  b.querySelector('#b2').addEventListener('click',function(){S.step=1;go();});
+  b.querySelector('#n2').addEventListener('click',function(){S.step=3;go();});
+}
+
+/* ÉTAPE 4 */
+function p3(b){
+  var rows=[['Structure',S.ty],['Contexte',S.ctx],['Total bilan',EUR.format(S.bi)],["Produits d'exploitation",EUR.format(S.pe)],['Produits financiers',EUR.format(S.pf)],['Base de calcul',EUR.format(S.bi+S.pe+S.pf)]];
+  b.innerHTML='<div class="sq">Vérifiez votre récapitulatif</div><div class="sh">Une dernière étape avant votre estimation — renseignez vos coordonnées pour y accéder.</div>'
+    +'<div class="rt">'+rows.map(function(r){return'<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';}).join('')+'</div>'
+    +'<div class="br"><button class="bb" id="b3">← Modifier</button><button class="bn" id="n3">Accéder à mon estimation →</button></div>';
+  b.querySelector('#b3').addEventListener('click',function(){S.step=2;go();});
+  b.querySelector('#n3').addEventListener('click',function(){S.step=4;go();});
+}
+
+/* ÉTAPE 5 — CONTACT */
+function p4(b){
+  b.innerHTML='<div class="gi"><div class="gic"><svg viewBox="0 0 16 16"><path d="M8 1a5 5 0 1 0 0 10A5 5 0 0 0 8 1zm0 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-7a1 1 0 0 0-1 1v2.586l-1.707 1.707a1 1 0 1 0 1.414 1.414L8.707 7.707A1 1 0 0 0 9 7V4a1 1 0 0 0-1-1z"/></svg></div><div class="gt">Votre estimation est prête. <strong>Renseignez vos coordonnées</strong> pour y accéder — nos associés pourront vous adresser une proposition détaillée si vous le souhaitez.</div></div>'
+    +'<div class="cc"><div class="ct">Vos coordonnées</div><div class="cs">Accès immédiat à votre estimation après validation</div>'
+    +'<div class="fg">'
+    +'<div class="fi"><label>Prénom <span class="r">*</span></label><input type="text" id="cp"></div>'
+    +'<div class="fi"><label>Nom <span class="r">*</span></label><input type="text" id="cn"></div>'
+    +'<div class="fi"><label>Email professionnel <span class="r">*</span></label><input type="email" id="ce"></div>'
+    +'<div class="fi"><label>Téléphone</label><input type="tel" id="ct"></div>'
+    +'<div class="fi"><label>Fonction <span class="r">*</span></label><input type="text" id="cf" placeholder="Dirigeant, DAF, Président…"></div>'
+    +'<div class="fi"><label>Raison sociale <span class="r">*</span></label><input type="text" id="cs"></div>'
+    +'<div class="fi"><label>Forme juridique</label><select id="cj"><option value="">— Sélectionnez —</option><option>SAS / SASU</option><option>SARL / EURL</option><option>SA</option><option>SCI</option><option>Association loi 1901</option><option>Fondation</option><option>Holding (SAS, SCA…)</option><option>Groupe (comptes consolidés)</option><option>Autre</option></select></div>'
+    +'<div class="fi"><label>Secteur d\'activité</label><input type="text" id="cse" placeholder="Ex. : santé, distribution…"></div>'
+    +'<div class="fi ff"><label>Précisions complémentaires</label><textarea id="cm" placeholder="Spécificités de votre dossier, opérations particulières…"></textarea></div>'
+    +'</div>'
+    +'<div class="con"><input type="checkbox" id="ck"><span>J\'accepte que mes données soient utilisées par Soussan &amp; Soussan pour me recontacter dans le cadre de ma demande, conformément à la politique de confidentialité du cabinet. <span style="color:var(--p);">*</span></span></div>'
+    +'<div class="br" style="justify-content:space-between;padding-top:0;">'
+    +'<button class="bb" id="b4">← Retour</button>'
+    +'<button class="bn" id="ns">Voir mon estimation →</button>'
+    +'</div></div>';
+
+  b.querySelector('#b4').addEventListener('click',function(){S.step=3;go();});
+  b.querySelector('#ns').addEventListener('click',function(){
+    var p=b.querySelector('#cp').value.trim(),n=b.querySelector('#cn').value.trim(),e=b.querySelector('#ce').value.trim(),s=b.querySelector('#cs').value.trim();
+    if(!p||!n||!e||!s){alert('Merci de renseigner les champs obligatoires (prénom, nom, email, raison sociale).');return;}
+    if(!b.querySelector('#ck').checked){alert("Merci d'accepter la politique de confidentialité.");return;}
+    S.ct={prenom:p,nom:n,email:e,tel:b.querySelector('#ct').value||null,fn:b.querySelector('#cf').value,so:s,fj:b.querySelector('#cj').value||null,sec:b.querySelector('#cse').value||null,msg:b.querySelector('#cm').value||null};
+    document.getElementById('area').innerHTML='<div class="sb"><div class="sp"><div class="spin"></div><div class="spl">Calcul de votre estimation…</div></div></div>';
+    var payload=pl();
+    fetch(WH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .catch(function(e){console.warn('webhook:',e);})
+      .finally(function(){setTimeout(function(){S.step=5;go();},900);});
+  });
+}
+
+/* RÉSULTAT */
+function p5(b){
+  var r=calc();
+  b.innerHTML='<div class="rh">'
+    +'<div class="re">Votre estimation personnalisée</div>'
+    +'<div class="rti">Devis indicatif — Mission commissariat aux comptes</div>'
+    +'<div class="rm">'
+    +'<div class="rmi"><div class="rml">Structure</div><div class="rmv" style="font-size:.86rem;">'+S.ty+'</div></div>'
+    +'<div class="rmi"><div class="rml">Tranche barème</div><div class="rmv" style="font-size:.78rem;">'+tl(r.b)+'</div></div>'
+    +'<div class="rmi"><div class="rml">Diligences</div><div class="rmv">'+NUM.format(r.h)+' <span style="font-size:.68rem;color:rgba(255,255,255,.38);">h/an</span></div></div>'
+    +'</div>'
+    +'<div class="fb"><div class="fbl">Fourchette d\'honoraires annuels HT</div><div class="fba"><span>'+EUR.format(r.mn)+'</span><span class="fbs">—</span><span>'+EUR.format(r.mx)+'</span></div><div class="fbn">Taux horaire de référence : 100 € à 125 € HT</div></div>'
+    +'<div class="dis"><strong>À noter :</strong> estimation calculée selon le barème historique des diligences (minimum d\'heures par tranche, base bilan + produits d\'exploitation + produits financiers HT). Elle sera affinée selon la complexité de votre activité et le périmètre exact de la mission. Aucun engagement contractuel.</div>'
+    +'</div>'
+    +'<div class="rf"><div><div class="rfl">Estimation envoyée à</div><div class="rfe">'+S.ct.email+'</div></div><div class="rfn">Nos associés vous recontactent sous <strong style="color:var(--p);">48 h ouvrées</strong> pour une proposition détaillée.</div></div>'
+    +'<div class="br" style="justify-content:center;margin-top:.4rem;"><button class="bo" id="rs">Nouvelle simulation</button></div>';
+  b.querySelector('#rs').addEventListener('click',function(){S={step:0,bi:0,pe:0,pf:0,ty:'',ctx:'',ct:{}};go();});
+}
+
+go();
+
+// Ajustement hauteur iframe parent
+window.addEventListener('load',function(){
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage({simHeight:document.body.scrollHeight},'*');}catch(e){}
+});
+</script>
+</body>
+</html>
